@@ -51,7 +51,8 @@
                 </thead>
 
                 <tbody>
-                    @foreach($usuarios as $usuario)
+                    
+                        @foreach($usuarios as $usuario)
                     <tr class="border-t border-purple-900/20 hover:bg-purple-900/10 transition">
                         <td class="p-4">{{ $usuario->id }}</td>
                         <td class="p-4 font-medium">{{ $usuario->name }}</td>
@@ -60,9 +61,11 @@
                         <td class="p-4 flex gap-3">
 
                             <!-- Editar -->
-                            <button class="bg-purple-600 hover:bg-purple-700 px-4 py-1 rounded-lg text-sm font-semibold transition">
+                            <!-- <button class="bg-purple-600 hover:bg-purple-700 px-4 py-1 rounded-lg text-sm font-semibold transition"> -->
+                                <a  href="/atualiza/{{$usuario->id}}" >
                                 Editar
-                            </button>
+                                </a>
+                            <!-- </button> -->
 
                             <!-- Excluir -->
                             <form action="{{route('delete', $usuario->id)}}" method="POST">

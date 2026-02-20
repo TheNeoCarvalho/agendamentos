@@ -10,22 +10,25 @@
         <!-- Header -->
         <div class="mb-8 text-center">
             <h2 class="text-3xl font-bold text-white">
-                Novo Usuário
+               {{ isset($usuario) ? 'Atualizar Usuário': 'Novo Usuário'}} 
             </h2>
             <p class="text-gray-400 mt-2">
-                Preencha os dados para realizar o cadastro
+                Preencha os dados para realizar o  {{ isset($usuario) ? 'atualizar': 'cadastro'}}
             </p>
         </div>
 
         <form method="POST" action="" class="space-y-5">
             @csrf
-
+            @if(isset($usuario)) 
+                @method('PUT')
+            @endif
             <!-- Nome -->
             <div>
                 <label for="nome" class="block text-sm font-semibold text-purple-400 mb-2">
                     Nome
                 </label>
                 <input 
+                    value="{{ isset($usuario) ? $usuario->name: '' }}"
                     type="text" 
                     id="nome" 
                     name="nome" 
@@ -42,6 +45,7 @@
                     E-mail
                 </label>
                 <input 
+                    value="{{ isset($usuario) ? $usuario->email: '' }}"
                     type="email" 
                     id="email" 
                     name="email" 
@@ -74,7 +78,7 @@
                 class="w-full py-3 mt-4 bg-purple-600 hover:bg-purple-700 
                        rounded-lg font-semibold text-white shadow-lg 
                        transition duration-300">
-                Cadastrar Usuário
+                {{ isset($usuario) ? 'atualizar': 'cadastro' }}
             </button>
 
         </form>
