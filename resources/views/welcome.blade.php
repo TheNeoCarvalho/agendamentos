@@ -1,27 +1,5 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Usuários</title>
-
-    <!-- Tailwind CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: "#7c3aed", // purple
-                        dark: "#0f0f0f"
-                    }
-                }
-            }
-        }
-    </script>
-</head>
-<body class="bg-dark min-h-screen text-gray-200">
+@extends('layouts.layout')
+@section('content')
 
     <div class="max-w-6xl mx-auto p-8">
 
@@ -86,6 +64,4 @@
 
         </div>
     </div>
-
-</body>
-</html>
+@endsection
